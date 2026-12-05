@@ -1,7 +1,7 @@
 {
   "name": "ilot-zero",
   "productName": "Îlot Zéro",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "description": "Battle royale en 3D, version de bureau",
   "main": "electron/main.js",
   "private": true,
@@ -12,8 +12,8 @@
     "dist": "electron-builder --mac --win"
   },
   "devDependencies": {
-    "electron": "38.4.0",
-    "electron-builder": "26.0.12"
+    "electron": "45.4.1",
+    "electron-builder": "26.18.0"
   },
   "build": {
     "appId": "io.github.ilotzero",

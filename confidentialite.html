@@ -18,33 +18,50 @@ p,li{color:var(--fg)}.muted{color:var(--muted)}a{color:var(--accent)}ul{padding-
 <main>
 <p><a href="./">← Retour au jeu</a></p>
 <h1>Politique de confidentialité</h1>
-<p class="muted">Îlot Zéro · dernière mise à jour : 5 novembre 2026</p>
+<p class="muted">Îlot Zéro · dernière mise à jour : 19 novembre 2026</p>
 
-<p>Îlot Zéro est un jeu gratuit, sans publicité et sans revente de données. Cette page explique ce qui est enregistré quand tu joues et à quoi ça sert.</p>
+<p>Îlot Zéro est un jeu gratuit, sans publicité et sans revente de données. Cette page explique ce qui est enregistré quand tu joues, qui peut le voir et à quoi ça sert.</p>
 
-<h2>Sans compte</h2>
-<p>Ta progression (niveau, XP, coquillages, tenues, accessoires) et tes réglages sont enregistrés uniquement dans ton navigateur ou dans l'application, sur ton appareil. Rien n'est envoyé à un serveur.</p>
-
-<h2>Avec la connexion Google</h2>
-<p>Si tu te connectes avec Google depuis l'onglet <b>Compte</b>, le jeu reçoit de Google :</p>
+<h2>Connexion Google obligatoire</h2>
+<p>Pour jouer, il faut se connecter avec un compte Google. Le jeu reçoit alors de Google :</p>
 <ul>
-<li>ton nom et ta photo de profil Google (affichés dans l'onglet Compte) ;</li>
-<li>ton adresse e-mail (pour identifier ton compte) ;</li>
+<li>ton nom et ta photo de profil Google (affichés dans l'onglet Compte ; le nom est enregistré avec ton profil) ;</li>
+<li>ton adresse e-mail (pour identifier ton compte, et pour nommer les membres du staff) ;</li>
 <li>un identifiant de compte.</li>
 </ul>
-<p>Le jeu enregistre alors ta progression en ligne pour que tu la retrouves sur tes autres appareils. Aucune autre donnée Google n'est demandée : ni tes contacts, ni tes e-mails, ni tes fichiers.</p>
+<p>Aucune autre donnée Google n'est demandée : ni tes contacts, ni tes e-mails, ni tes fichiers.</p>
+
+<h2>Ce qui est enregistré sur ton compte</h2>
+<ul>
+<li><b>Ton pseudo</b>, choisi à la première connexion, visible des autres joueurs.</li>
+<li><b>Ta progression</b> : niveau, XP, passe de combat, coquillages, objets obtenus et équipés, défis du jour, codes cadeaux utilisés.</li>
+<li><b>Tes amis et tes invitations</b> : demandes d'ami, liste d'amis, invitations envoyées et reçues pour rejoindre un salon.</li>
+<li><b>Ta présence</b> : la dernière fois que tu étais en ligne et le code du salon où tu te trouves, pour que tes amis puissent te rejoindre. Les parties rapides publiques sont listées le temps qu'elles cherchent des joueurs, puis retirées.</li>
+<li><b>Les signalements de chat</b> : quand un joueur signale un message, le message, le pseudo de son auteur, le contexte (salon ou partie) et le compte qui a signalé sont enregistrés pour le staff. Les autres messages du chat ne sont pas enregistrés sur le serveur.</li>
+<li><b>La modération</b> : avertissements, exclusions du chat, expulsions, bannissements et pseudos refusés, avec leur motif ; le journal de modération (qui a fait quoi, à qui, quand et pourquoi) ; les notes internes du staff sur un joueur, jamais visibles par le joueur.</li>
+</ul>
+<p>Tes réglages (touches, graphismes, son) et une copie de ta progression sont aussi gardés dans ton navigateur ou dans l'application, sur ton appareil.</p>
+
+<h2>Qui peut voir ces données</h2>
+<p>Chaque joueur ne peut lire et modifier que son propre profil. Les membres du staff (modération) peuvent consulter, selon leur rang, la fiche d'un joueur : pseudo, présence en ligne, inventaire, sanctions, avertissements, signalements reçus et notes internes, ainsi que le journal de modération. Ils s'en servent uniquement pour modérer le jeu et aider les joueurs.</p>
 
 <h2>Où sont stockées les données</h2>
-<p>Les comptes et les progressions sont hébergés par <a href="https://supabase.com/privacy">Supabase</a>, sur des serveurs situés à Paris (Union européenne). Chaque joueur ne peut lire et modifier que son propre profil.</p>
+<p>Les comptes et les données ci-dessus sont hébergés par <a href="https://supabase.com/privacy">Supabase</a>, sur des serveurs situés à Paris (Union européenne).</p>
 
 <h2>Multijoueur</h2>
-<p>Les parties entre amis se font en connexion directe entre navigateurs, grâce au service de mise en relation <a href="https://peerjs.com/">PeerJS</a>. Comme pour tout jeu en ligne, les joueurs d'un même salon peuvent voir l'adresse IP de l'hôte. Ton pseudo et ta tenue sont visibles des autres joueurs du salon.</p>
+<p>Les parties en ligne se font en connexion directe entre joueurs (WebRTC). Pour se trouver, les joueurs échangent quelques messages techniques par Supabase ; le service <a href="https://peerjs.com/">PeerJS</a> sert de secours et de relais quand la connexion directe est bloquée. Comme pour tout jeu en ligne, les joueurs d'un même salon peuvent voir l'adresse IP de l'hôte. Ton pseudo, ta tenue et tes messages de chat sont visibles des autres joueurs du salon.</p>
 
-<h2>Durée de conservation et suppression</h2>
-<p>Ta progression en ligne est conservée tant que ton compte existe. Tu peux te déconnecter à tout moment depuis l'onglet Compte. Pour faire supprimer ton compte et toutes ses données, ouvre une demande sur <a href="https://github.com/enzo78360/ilot-zero/issues">la page du projet</a> : la suppression est faite sous 30 jours.</p>
+<h2>Durée de conservation</h2>
+<ul>
+<li>Ton compte, ta progression, tes amis et tes sanctions sont conservés tant que ton compte existe.</li>
+<li>Les signalements de chat sont conservés jusqu'à ce que le staff les traite ou les supprime.</li>
+<li>Les annonces de parties publiques disparaissent dès que la partie ne cherche plus de joueurs.</li>
+<li>Le journal de modération n'a pas de durée de suppression automatique pour le moment.</li>
+</ul>
 
-<h2>Tes droits</h2>
-<p>Conformément au RGPD, tu peux demander l'accès à tes données, leur correction ou leur suppression via <a href="https://github.com/enzo78360/ilot-zero/issues">la page du projet</a>.</p>
+<h2>Suppression du compte et tes droits</h2>
+<p>Il n'y a pas encore de bouton pour supprimer son compte dans le jeu. Tu peux te déconnecter à tout moment depuis l'onglet Compte. Pour faire supprimer ton compte, ouvre une demande sur <a href="https://github.com/enzo78360/ilot-zero/issues">la page du projet</a> en indiquant seulement ton pseudo (n'y écris pas ton adresse e-mail : la page est publique) : la suppression est faite sous 30 jours. Elle efface ton profil, ta progression, tes amis, tes avertissements, tes sanctions et les notes du staff à ton sujet. Le journal de modération peut garder la trace des actions passées avec ton ancien pseudo.</p>
+<p>Conformément au RGPD, tu peux aussi demander l'accès à tes données, leur correction ou leur suppression de la même façon.</p>
 
 <div class="card"><p class="muted" style="margin:0">Voir aussi les <a href="conditions.html">conditions d'utilisation</a>.</p></div>
 </main>

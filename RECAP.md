@@ -1,6 +1,6 @@
 # Îlot Zéro : récapitulatif
 
-Mise à jour du 16 novembre 2026 (version 2.6.0).
+Mise à jour du 5 décembre 2026 (version 2.7.0).
 
 ## Liens utiles
 
@@ -13,6 +13,20 @@ Mise à jour du 16 novembre 2026 (version 2.6.0).
 | Identifiant Google (connexion) | https://console.cloud.google.com/auth/clients |
 | Confidentialité | https://enzo78360.github.io/ilot-zero/confidentialite.html |
 | Conditions d'utilisation | https://enzo78360.github.io/ilot-zero/conditions.html |
+
+## Septième liste (version 2.7.0, 5 décembre 2026)
+
+| Demande | Ce qui a changé |
+| --- | --- |
+| Parking pas sous la forteresse | Parking souterrain sous la forteresse, dans la montagne, relié par un tunnel au pied du versant sud ; deux cages d'escalier montent dans la forteresse |
+| Forteresse : un carré d'un étage, sans salles | Deux niveaux : grand hall double hauteur et 16 salles meublées (salle d'armes, réfectoire, dortoir, forge, bibliothèque, infirmerie…), toit-terrasse crénelé |
+| Couleur pierre grise | Nouvelle texture de pierre de taille grise sur toute la forteresse et le parking (avant : brun très sombre) |
+| Leviers éparpillés, orbe dans le hall | 5 leviers dans 5 salles différentes sur les deux niveaux ; l'orbe et son bouton sont au centre du grand hall |
+| Bunkers nucléaires | 4 bunkers sous terre (sas, porte blindée, salle de contrôle, armurerie, réserve, dortoir, générateur). La mer ne s'affiche plus dans ceux creusés sous le niveau de la mer |
+| Code secret Samouraï Dragon | Skin de personnage secret : armure noire aux bords bleu clair, casque à cornes, yeux violets, katana noir et bleu dans le dos. Code à créer dans Supabase avec `supabase/contenu_2_7.sql` (fichier gardé hors du dépôt public pour ne pas dévoiler le code) |
+| Zombies et véhicules | Chaque coup de zombie retire 3 % des PV du véhicule (les coups passaient à travers la voiture sans la toucher) |
+| Bras du Karambit | L'avant-bras arrive du bas à droite de l'écran, comme pour les autres armes |
+| Skin d'arme Distorsion Cubique | Premier skin d'arme (Gacha Distorsion Cubique) : armes et accessoires cubiques, cubes flottants, réticules vert fluo ; garde le camo équipé. En visée, la ligne de mire reste dégagée et les cubes flottants s'effacent |
 
 ## Pouvoirs du staff partout, touches, multijoueur, leviers et voitures (16 novembre 2026)
 

@@ -8,28 +8,68 @@ const http = require('http');
 
 // Connexion Google : Google refuse les fenêtres intégrées, on passe donc par le navigateur du système,
 // qui revient sur ce petit serveur local (adresse autorisée dans Supabase) avec les jetons dans l'URL.
+// Le serveur n'écoute que pendant une connexion lancée depuis le jeu (10 min au plus) et n'accepte que
+// le retour portant le « state » aléatoire de cette connexion ; il se ferme après usage.
 const LOOPBACK_PORT = 53682;
+const SB_HOST = 'kweiabsweqxwoiiqbkpa.supabase.co';
+const OAUTH_TTL = 10 * 60 * 1000;
 let mainWin = null;
-function startLoopback() {
+let oauth = null; // { st, srv, timer } pendant une connexion en cours
+function stopLoopback() {
+  if (!oauth) return;
+  clearTimeout(oauth.timer);
+  try { oauth.srv.close(); } catch (err) {}
+  oauth = null;
+}
+function startLoopback(st) {
+  // connexion relancée : même serveur, nouveau state (l'ancien n'est plus accepté)
+  if (oauth) { oauth.st = st; clearTimeout(oauth.timer); oauth.timer = setTimeout(stopLoopback, OAUTH_TTL); return; }
   const page = (body) => `<!doctype html><meta charset="utf-8"><title>Îlot Zéro</title><body style="font:18px system-ui;background:#0b1a20;color:#f2efe6;display:grid;place-items:center;height:100vh;margin:0">${body}</body>`;
   const srv = http.createServer((req, res) => {
     const u = new URL(req.url, 'http://127.0.0.1');
-    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
+    const cur = oauth && oauth.srv === srv ? oauth : null;
+    res.setHeader('cache-control', 'no-store');
+    if (!cur) { res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }); res.end('Introuvable'); return; }
     if (u.pathname === '/fin') {
+      if (u.searchParams.get('st') !== cur.st) { res.writeHead(403, { 'content-type': 'text/html; charset=utf-8' }); res.end(page('<p>Lien de connexion invalide.</p>')); return; }
       const h = u.searchParams.get('h') || '';
-      if (mainWin) {
-        mainWin.webContents.executeJavaScript(`window.__ilotOAuth && window.__ilotOAuth(${JSON.stringify(h)})`).catch(() => {});
+      if (mainWin && !mainWin.isDestroyed()) {
+        mainWin.webContents.executeJavaScript(`window.__ilotOAuth && window.__ilotOAuth(${JSON.stringify(h)},${JSON.stringify(cur.st)})`).catch(() => {});
         if (mainWin.isMinimized()) mainWin.restore();
         mainWin.focus();
       }
+      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
       res.end(page(h.includes('access_token') ? '<p>Connexion réussie. Tu peux fermer cet onglet et revenir au jeu.</p>' : '<p>Connexion annulée. Tu peux fermer cet onglet.</p>'));
+      stopLoopback(); // usage unique
       return;
     }
-    // les jetons sont dans le fragment (#…), invisible pour le serveur : la page les renvoie en paramètre
-    res.end(page('<p>Connexion…</p><script>location.replace("/fin?h="+encodeURIComponent(location.hash))</script>'));
+    if (u.pathname !== '/') { res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }); res.end('Introuvable'); return; }
+    // les jetons sont dans le fragment (#…), invisible pour le serveur : la page les renvoie en paramètre (avec le state)
+    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+    res.end(page('<p>Connexion…</p><script>location.replace("/fin?st="+encodeURIComponent(new URLSearchParams(location.search).get("st")||"")+"&h="+encodeURIComponent(location.hash))</script>'));
   });
-  srv.on('error', () => {});
+  srv.on('error', () => { if (oauth && oauth.srv === srv) { clearTimeout(oauth.timer); oauth = null; } });
+  oauth = { st, srv, timer: setTimeout(stopLoopback, OAUTH_TTL) };
   srv.listen(LOOPBACK_PORT, '127.0.0.1');
+}
+// liens externes autorisés (ouverts dans le navigateur du système) : dépôt, site, crédits des modèles, connexion Supabase
+const EXTERNAL_HOSTS = new Set(['github.com', 'enzo78360.github.io', 'sketchfab.com', SB_HOST]);
+function openExternalSafe(raw) {
+  let u;
+  try { u = new URL(raw); } catch (err) { return; }
+  if (u.protocol !== 'https:' || !EXTERNAL_HOSTS.has(u.hostname)) return;
+  if (u.hostname === SB_HOST) {
+    // seule l'ouverture de la connexion Google est permise ; elle arme le serveur local avec son state
+    if (u.pathname !== '/auth/v1/authorize') return;
+    let st = null;
+    try {
+      const r = new URL(u.searchParams.get('redirect_to') || '');
+      if (r.protocol === 'http:' && r.hostname === '127.0.0.1' && r.port === String(LOOPBACK_PORT)) st = r.searchParams.get('st');
+    } catch (err) {}
+    if (!st || !/^[0-9a-f]{32}$/.test(st)) return;
+    startLoopback(st);
+  }
+  shell.openExternal(u.toString());
 }
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml',
@@ -58,8 +98,10 @@ function createWindow() {
     backgroundColor: '#0b1a20', title: 'Îlot Zéro', autoHideMenuBar: true,
     webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, backgroundThrottling: false },
   });
-  // les liens externes (README, PeerJS…) s'ouvrent dans le navigateur
-  win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:/.test(url)) shell.openExternal(url); return { action: 'deny' }; });
+  // les liens externes autorisés s'ouvrent dans le navigateur ; la fenêtre du jeu ne quitte jamais app://jeu/
+  win.webContents.setWindowOpenHandler(({ url }) => { openExternalSafe(url); return { action: 'deny' }; });
+  win.webContents.on('will-navigate', (e, url) => { const to = e.url || url || ''; if (!to.startsWith('app://jeu/')) { e.preventDefault(); openExternalSafe(to); } });
+  win.webContents.on('will-redirect', (e, url) => { const to = e.url || url || ''; if (!to.startsWith('app://jeu/')) e.preventDefault(); });
   win.webContents.on('before-input-event', (e, input) => {
     if (input.type === 'keyDown' && input.key === 'F11') { win.setFullScreen(!win.isFullScreen()); e.preventDefault(); }
   });
@@ -85,7 +127,6 @@ app.whenReady().then(() => {
     } catch (err) { return new Response('Introuvable', { status: 404 }); }
   });
   if (process.platform !== 'darwin') Menu.setApplicationMenu(null);
-  startLoopback();
   createWindow();
   app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });
 });
